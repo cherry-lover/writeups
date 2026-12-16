@@ -1,8 +1,6 @@
 # Writeups
 
-
-
-## Sala
+Aqui são algumas informações das máquinas deste repositório
 
 | Sala | Plataforma | Dificuldade | Técnicas |
 |---|---|---|---|
