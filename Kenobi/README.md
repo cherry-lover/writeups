@@ -37,3 +37,25 @@ Conseguimos enumerar quantos compartilhamentos estão disponíveis no smb.
 | print$ | Disk | Printer Drivers |
 | **anonymous** | **Disk** | |
 | IPC$ | IPC | IPC Service (kenobi server (Samba, Ubuntu)) |
+
+após entrar como anonymous, sem senha, conseguimos extrair o arquivo `log.txt`.
+
+executando: 
+```bash 
+cat log.txt
+```
+vemos que o usuário Kenobi salvou a senha `id_rsa` no diretório `home/kenobi/.ssh/id_rsa.` (uma chave ssh).
+
+Usando um script do nmap conseguimos ver quais diretórios conseguimos montar:
+
+```bash
+nmap -p 111 --script=nfs-ls,nfs-statfs,nfs-showmount 10.64.169.119
+```
+=> Resultado:
+
+```text
+PORT    STATE SERVICE
+111/tcp open rpcibnd
+| nfs-showmount:
+|_ /var * 
+```
