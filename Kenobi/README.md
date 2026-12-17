@@ -46,7 +46,7 @@ cat log.txt
 ```
 vemos que o usuário Kenobi salvou a senha `id_rsa` no diretório `home/kenobi/.ssh/id_rsa.` (uma chave ssh).
 
-Usando um script do nmap conseguimos ver quais diretórios conseguimos montar:
+Usando um script do nmap que a própria sala nos disponibiliza, conseguimos ver quais diretórios conseguimos montar:
 
 ```bash
 nmap -p 111 --script=nfs-ls,nfs-statfs,nfs-showmount 10.64.169.119
