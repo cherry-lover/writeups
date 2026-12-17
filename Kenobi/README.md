@@ -2,21 +2,26 @@
 
 Iniciamos a máquina alvo e conectei pelo openvpn.
 
-IP ALVO: 10.64.169.119
+**IP ALVO: 10.64.169.119**
 
-começaremos com o nmap enumerando as portas abertas como primeira task.
+Começaremos com o nmap enumerando as portas abertas como primeira task.
 
-### task 1: Enumerando a máquina alvo
+### Task 1: Enumerando a máquina alvo
 ```bash
 nmap 10.64.169.119
 ```
-então descobrimos quantas portas estão abertas.
+Então descobrimos quantas portas estão abertas.
 
-### task 2: Enumerando Samba por compartilhamentos
+### Task 2: Enumerando Samba por compartilhamentos
 
-com o comando:
+Com o comando:
 ```bash
 smbclient -L //10.64.169.119 -N
 ```
-conseguimos enumerar quantos compartilhamentos estão disponíveis no smb.
+Conseguimos enumerar quantos compartilhamentos estão disponíveis no smb.
 
+| Sharename | Type | Comment |
+| --- | --- | --- |
+| print$ | Disk | Printer Drivers |
+| **anonymous** | **Disk** | |
+| IPC$ | IPC | IPC Service (kenobi server (Samba, Ubuntu)) |
