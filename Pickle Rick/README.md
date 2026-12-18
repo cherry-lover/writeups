@@ -9,7 +9,7 @@ A sala [Pickle Rick](https://tryhackme.com/room/picklerick) não é tão difíci
 Ao iniciar a máquina você recebe o IP Alvo e a partir daí você quem analisa as vulnerabilidades e, sem contexto do que fazer.
 
 #### Enumerando portas:
-Utilizando o comando bem conhecido `nmap 10.65.190.117 -A` (A flag `-A` indica modo agressivo e é muito barulhento quanto aos testes) conseguimos identificar que o web-server possui portas 80 e 22 abertas (http e ssh). Exploraremos a porta 80.
+Utilizando o comando bem conhecido `nmap 10.67.168.103 -A` (A flag `-A` indica modo agressivo e é muito barulhento quanto aos testes) conseguimos identificar que o web-server possui portas 80 e 22 abertas (http e ssh). Exploraremos a porta 80.
 
 Ao pôr o host no navegador nos deparamos com o site `Rick is sup4r cool`, aparentemente o site não mostra nada de interessante além do que já havia comentado.
 
@@ -62,13 +62,13 @@ Entrando no source-code da página:
 Achamos o Username! Mas por enquanto vamos guardar, uma vez que não sabemos se o nome é do servidor ssh ou de algum outro diretório do host. Seguindo a analogia, executei o comando do gobuster para achar os diretórios mais comuns, que também é um velho conhecido de outras write-ups:
 
 ```bash
-gobuster dir -u 10.65.190.117 -w /usr/share/wordlists/dirb/common.txt -x php, html, txt
+gobuster dir -u 10.67.168.103 -w /usr/share/wordlists/dirb/common.txt -x php, html, txt
 ```
 
 - A flag `-x` indica que queremos testar combinações com .php, .html ou .txt ao final dos diretórios.
 
 => Resultado:
-
+```
 ===============================================================
 [+] Url:                     http://10.67.168.103
 [+] Method:                  GET
@@ -101,7 +101,7 @@ Progress: 13839 / 13839 (100.00%)
 ===============================================================
 Finished
 ===============================================================
-
+```
 Bingo! Achamos os diretórios /login.php e /robots.txt, agora sabemos que o site possui uma página de login e pode ter algo escondido dentro de robots.txt.
 
 Acessando /robots.txt temos uma possível senha. Vamos testá-la na página de login.
