@@ -6,7 +6,7 @@ Aqui são algumas informações das máquinas deste repositório
 |---|---|---|---|
 | [Basic Pentesting](https://tryhackme.com/room/basicpentestingjt) | TryHackMe | Fácil | enumeração SMB, força bruta, privesc |
 | [Kenobi](https://tryhackme.com/room/kenobi) | TryHackMe | Fácil | enumeração Samba p/ compartilhamentos, manipulação de versão vulnerável do proftpd e privesc |
-
+| [Pickle Rick](https://tryhackme.com/room/picklerick) | TryHackMe | Fácil | Web exploit e Linux |
 
 ### Onde devo seguir?
 
